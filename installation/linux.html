@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Installez Docker et lancez Kiao sur Linux, puis ouvrez votre espace de travail.">
+  <title>Installer Kiao sous Linux · Kiao</title>
+  <link rel="icon" href="../assets/kiao.png" type="image/png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="shell site-header-inner">
+      <a class="brand" href="../index.html"><img src="../assets/kiao.png" width="36" height="36" alt="">Kiao</a>
+      <nav aria-label="Navigation principale">
+        <a href="../index.html#cas">Cas d’usage</a>
+        <a href="../index.html#installation">Installer Kiao</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="reader" id="contenu" tabindex="-1">
+    <article>
+      <header class="reader-header">
+        <h1>Installer Kiao sous Linux</h1>
+        <nav aria-label="Guides d’installation">
+          <ul class="platform-links">
+            <li><a href="windows.html">Windows</a></li>
+            <li><a href="macos.html">macOS</a></li>
+            <li><a href="linux.html" aria-current="page">Linux</a></li>
+          </ul>
+        </nav>
+      </header>
+      <p>Docker Engine fait tourner Kiao dans un <strong>conteneur</strong>. Les outils de Kiao s’installent et travaillent dans cet espace isolé. Avec les réglages ci-dessous, ils ont accès aux volumes de Kiao et vos dossiers personnels restent à part.</p>
+      <h2 id="1-ouvrir-un-terminal-et-installer-docker">1. Ouvrir un terminal et installer Docker</h2>
+      <p>Dans le menu des applications, cherchez <strong>Terminal</strong> ou <strong>Konsole</strong>. Sous Ubuntu, <strong>Ctrl + Alt + T</strong> l’ouvre directement. Tapez <code>uname -m</code> et appuyez sur <strong>Entrée</strong>. Ce guide convient aux PC <strong>Intel ou AMD 64 bits</strong> qui affichent <code>x86_64</code>. Sur un appareil ARM, l’image de Kiao exige une émulation Linux AMD64.</p>
+      <p>Tapez <code>sudo docker version</code>. Si <strong>Client</strong> et <strong>Server</strong> s’affichent, passez à l’étape 2. Si la commande Docker est introuvable, choisissez votre système ci-dessous. Quand <code>sudo</code> demande votre mot de passe, tapez votre mot de passe Linux puis <strong>Entrée</strong>. La saisie reste invisible.</p>
+      <ul>
+        <li><strong>Ubuntu Desktop</strong> avec Snap. Tapez <code>sudo snap install docker</code>. Le moteur démarre à la fin de l’installation. <a href="https://github.com/canonical/docker-snap">Paquet Docker de Canonical</a></li>
+        <li><strong>Debian 13</strong>. Tapez <code>sudo apt update</code>, puis <code>sudo apt install docker.io docker-cli</code>. Confirmez l’installation. <a href="https://packages.debian.org/trixie/docker.io">Paquet moteur de Debian</a> · <a href="https://packages.debian.org/trixie/docker-cli">Client Docker de Debian</a></li>
+        <li><strong>Autre distribution</strong>. Ouvrez la rubrique de votre distribution et suivez les étapes d’installation et de démarrage du moteur. <a href="https://docs.docker.com/engine/install/">Installer Docker Engine</a></li>
+      </ul>
+      <p>Vérifiez à nouveau avec <code>sudo docker version</code>. Si le client est présent et indique que le moteur est arrêté, lancez <code>sudo snap start docker</code> pour l’installation Snap ou <code>sudo systemctl start docker</code> pour un paquet système.</p>
+      <h2 id="2-télécharger-et-lancer-kiao">2. Télécharger et lancer Kiao</h2>
+      <p>Copiez le bloc entier, collez-le dans le terminal avec <strong>Ctrl + Maj + V</strong>, puis appuyez sur <strong>Entrée</strong>.</p>
+      <pre class="sh"><code>sudo docker run -d --platform linux/amd64 --name kiao \
+  -p 127.0.0.1:48302:80 \
+  -v kiao-documents:/data \
+  -v kiao-dev:/opt/kiao/dev \
+  -v kiao-postgres:/var/lib/postgresql/data \
+  ghcr.io/kiao-lp/kiao:latest</code></pre>
+      <p>Docker crée <strong>trois volumes nommés</strong> sur son disque. <code>kiao-documents</code> conserve vos fichiers, <code>kiao-dev</code> vos outils et <code>kiao-postgres</code> vos tableaux. Ces accès directs conviennent aux nombreux petits fichiers de Kiao. Un dossier local monté peut être aussi rapide. Les volumes gardent ces performances même si votre dossier personnel est sur un partage réseau. <a href="https://docs.docker.com/engine/storage/volumes/">Fonctionnement des volumes Docker</a></p>
+      <h2 id="3-ouvrir-votre-espace-de-travail">3. Ouvrir votre espace de travail</h2>
+      <p>Après le téléchargement, le terminal affiche un long identifiant. Laissez quelques instants à Kiao pour démarrer et ouvrez-le dans le navigateur de cet ordinateur. Actualisez la page si nécessaire. <a href="http://localhost:48302/dashboard/">Ouvrir Kiao</a></p>
+      <p>Pour copier une note dans Kiao, glissez un fichier texte depuis votre gestionnaire de fichiers dans la zone <strong>Upload files</strong>. Sélectionnez le fichier dans la liste de gauche, cochez <strong>Import</strong>, puis validez avec <strong>Import</strong> en bas de la fenêtre.</p>
+      <p>Dans la liste des tableaux, cliquez sur <strong>+ → New board</strong>, donnez un nom au tableau et validez avec <strong>Create</strong>. <a href="http://localhost:48302/dashboard/boards">Ouvrir la liste des tableaux</a></p>
+      <p><strong>Pour connecter un compte ChatGPT</strong> (facultatif), ouvrez <strong>Tools → Configuration</strong>. À la ligne <strong>Codex CLI</strong>, cliquez sur la flèche <strong>Install</strong> et attendez la mention <strong>installed</strong>. Dans <strong>Tools → Credential Store</strong>, dépliez <strong>Codex token</strong> (ou <strong>Codex · Worker host sign-in</strong>, selon la version). Cliquez sur l’icône de connexion, ouvrez le lien affiché et confirmez le code avec votre compte. <a href="https://github.com/kiao-lp/kiao/blob/main/docs/user-manual/quick-guide/configuration.md">Guide de configuration de Kiao</a></p>
+      <h2 id="reprendre-plus-tard">Reprendre plus tard</h2>
+      <p>Tapez <code>sudo docker stop kiao</code> pour arrêter Kiao, puis <code>sudo docker start kiao</code> pour retrouver vos documents et vos tableaux à la même adresse.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell"><a href="https://github.com/kiao-lp/kiao">Projet Kiao sur GitHub</a></div>
+  </footer>
+</body>
+</html>

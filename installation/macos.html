@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Installez Docker et lancez Kiao sur macOS, puis ouvrez votre espace de travail.">
+  <title>Installer Kiao sur Mac · Kiao</title>
+  <link rel="icon" href="../assets/kiao.png" type="image/png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="shell site-header-inner">
+      <a class="brand" href="../index.html"><img src="../assets/kiao.png" width="36" height="36" alt="">Kiao</a>
+      <nav aria-label="Navigation principale">
+        <a href="../index.html#cas">Cas d’usage</a>
+        <a href="../index.html#installation">Installer Kiao</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="reader" id="contenu" tabindex="-1">
+    <article>
+      <header class="reader-header">
+        <h1>Installer Kiao sur Mac</h1>
+        <nav aria-label="Guides d’installation">
+          <ul class="platform-links">
+            <li><a href="windows.html">Windows</a></li>
+            <li><a href="macos.html" aria-current="page">macOS</a></li>
+            <li><a href="linux.html">Linux</a></li>
+          </ul>
+        </nav>
+      </header>
+      <p>Docker fait fonctionner Kiao dans un <strong>conteneur</strong>, un espace isolé de macOS. Kiao et ses outils y disposent de leurs propres fichiers. Avec cette installation, vos dossiers personnels restent en dehors de cet espace.</p>
+      <h2 id="1-choisir-docker-desktop-pour-votre-mac">1. Choisir Docker Desktop pour votre Mac</h2>
+      <ol>
+        <li>Dans le menu <strong> → À propos de ce Mac</strong>, regardez la ligne <strong>Puce</strong> ou <strong>Processeur</strong>. Pour une puce Apple (M1, M2 ou suivante), choisissez <strong>Apple silicon</strong>. Pour un processeur Intel, choisissez <strong>Intel chip</strong>. <a href="https://docs.docker.com/desktop/setup/install/mac-install/">Télécharger Docker Desktop pour Mac</a></li>
+        <li>Dans <strong>Téléchargements</strong>, ouvrez <strong>Docker.dmg</strong>. Faites glisser l’icône <strong>Docker</strong> sur le dossier <strong>Applications</strong>.</li>
+        <li>Ouvrez <strong>Finder → Applications → Docker</strong>, acceptez les réglages proposés et attendez que Docker Desktop indique que le moteur est démarré.</li>
+      </ol>
+      <h2 id="2-lancer-kiao-dans-terminal">2. Lancer Kiao dans Terminal</h2>
+      <p>Appuyez sur <strong>⌘ Commande + Espace</strong>, tapez <strong>Terminal</strong>, puis appuyez sur <strong>Retour</strong>. Dans la fenêtre qui s’ouvre, tapez <code>docker version</code> et appuyez sur <strong>Retour</strong>. Vous devez voir les rubriques <strong>Client</strong> et <strong>Server</strong>.</p>
+      <p>Copiez tout le bloc ci-dessous, collez-le dans Terminal avec <strong>⌘ + V</strong> et appuyez sur <strong>Retour</strong>. Sur une puce Apple, Docker exécute l’image Intel de Kiao par émulation. Le premier démarrage peut prendre un peu plus de temps.</p>
+      <pre class="sh"><code>docker run -d --platform linux/amd64 --name kiao \
+  -p 127.0.0.1:48302:80 \
+  -v kiao-documents:/data \
+  -v kiao-dev:/opt/kiao/dev \
+  -v kiao-postgres:/var/lib/postgresql/data \
+  ghcr.io/kiao-lp/kiao:latest</code></pre>
+      <p>Docker télécharge l’image et crée <strong>trois volumes nommés</strong> sur son disque Linux. <code>kiao-documents</code> conserve vos fichiers, <code>kiao-dev</code> vos outils et <code>kiao-postgres</code> vos tableaux. Quand Kiao cherche un document, ces espaces lui évitent de passer par le partage d’un dossier du Finder pour chaque fichier lu. <a href="https://docs.docker.com/engine/storage/volumes/">Stockage dans les volumes Docker</a></p>
+      <h2 id="3-ouvrir-votre-espace-de-travail">3. Ouvrir votre espace de travail</h2>
+      <p>Terminal affiche un long identifiant. Laissez quelques instants à Kiao pour démarrer et ouvrez-le dans le navigateur de ce Mac. Si nécessaire, actualisez la page. <a href="http://localhost:48302/dashboard/">Ouvrir Kiao</a></p>
+      <p>Pour copier une note dans Kiao, glissez un fichier texte depuis le Finder dans la zone <strong>Upload files</strong>. Sélectionnez le fichier dans la liste de gauche, cochez <strong>Import</strong>, puis validez avec <strong>Import</strong> en bas de la fenêtre.</p>
+      <p>Dans la liste des tableaux, cliquez sur <strong>+ → New board</strong>, nommez votre tableau et cliquez sur <strong>Create</strong>. <a href="http://localhost:48302/dashboard/boards">Ouvrir la liste des tableaux</a></p>
+      <p><strong>Pour connecter un compte ChatGPT</strong> (facultatif), ouvrez <strong>Tools → Configuration</strong>. À la ligne <strong>Codex CLI</strong>, cliquez sur la flèche <strong>Install</strong> et attendez la mention <strong>installed</strong>. Dans <strong>Tools → Credential Store</strong>, dépliez <strong>Codex token</strong> (ou <strong>Codex · Worker host sign-in</strong>, selon la version). Cliquez sur l’icône de connexion, ouvrez le lien affiché et confirmez le code avec votre compte. <a href="https://github.com/kiao-lp/kiao/blob/main/docs/user-manual/quick-guide/configuration.md">Guide de configuration de Kiao</a></p>
+      <h2 id="reprendre-plus-tard">Reprendre plus tard</h2>
+      <p>Dans Terminal, tapez <code>docker stop kiao</code> pour arrêter Kiao. La prochaine fois, ouvrez Docker Desktop, tapez <code>docker start kiao</code> et revenez à la même adresse. Vos documents et vos tableaux vous y attendent.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell"><a href="https://github.com/kiao-lp/kiao">Projet Kiao sur GitHub</a></div>
+  </footer>
+</body>
+</html>

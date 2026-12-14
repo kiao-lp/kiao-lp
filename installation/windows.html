@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Installez Docker et lancez Kiao sur Windows, puis ouvrez votre espace de travail.">
+  <title>Installer Kiao sous Windows · Kiao</title>
+  <link rel="icon" href="../assets/kiao.png" type="image/png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="shell site-header-inner">
+      <a class="brand" href="../index.html"><img src="../assets/kiao.png" width="36" height="36" alt="">Kiao</a>
+      <nav aria-label="Navigation principale">
+        <a href="../index.html#cas">Cas d’usage</a>
+        <a href="../index.html#installation">Installer Kiao</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="reader" id="contenu" tabindex="-1">
+    <article>
+      <header class="reader-header">
+        <h1>Installer Kiao sous Windows</h1>
+        <nav aria-label="Guides d’installation">
+          <ul class="platform-links">
+            <li><a href="windows.html" aria-current="page">Windows</a></li>
+            <li><a href="macos.html">macOS</a></li>
+            <li><a href="linux.html">Linux</a></li>
+          </ul>
+        </nav>
+      </header>
+      <p>Docker lance Kiao et ses outils dans un <strong>conteneur</strong>, un espace isolé de Windows. Avec les réglages ci-dessous, Kiao peut écrire dans son espace de travail et vos dossiers personnels restent en dehors. Vous l’utiliserez dans votre navigateur.</p>
+      <h2 id="1-installer-et-démarrer-docker-desktop">1. Installer et démarrer Docker Desktop</h2>
+      <ol>
+        <li>Ouvrez <strong>Démarrer → Paramètres → Système → Informations système</strong> et repérez <strong>Type du système</strong>. Pour un processeur Intel ou AMD 64 bits, téléchargez la version <strong>x86_64</strong>. <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker Desktop pour Windows</a></li>
+        <li>Dans <strong>Téléchargements</strong>, ouvrez <strong>Docker Desktop Installer.exe</strong>. Gardez le moteur <strong>WSL 2</strong> si le choix apparaît. Il fournit à Docker l’environnement Linux dont Kiao a besoin. Redémarrez Windows si l’installateur le demande.</li>
+        <li>Ouvrez <strong>Docker Desktop</strong> depuis Démarrer et attendez que le moteur soit démarré.</li>
+      </ol>
+      <p><strong>Si Docker vous demande d’installer WSL</strong>, cherchez <strong>PowerShell</strong> dans Démarrer, faites un clic droit puis choisissez <strong>Exécuter en tant qu’administrateur</strong>. Tapez <code>wsl --install --no-distribution</code>, appuyez sur <strong>Entrée</strong> et redémarrez le PC. Pour une simple mise à jour de WSL, utilisez <code>wsl --update</code>. Ouvrez ensuite Docker Desktop. <a href="https://learn.microsoft.com/fr-fr/windows/wsl/basic-commands">Commandes WSL de Microsoft</a></p>
+      <h2 id="2-lancer-kiao-dans-powershell">2. Lancer Kiao dans PowerShell</h2>
+      <p>Ouvrez <strong>Démarrer</strong>, tapez <strong>PowerShell</strong> et ouvrez <strong>Windows PowerShell</strong>. Dans cette fenêtre, tapez <code>docker version</code> et appuyez sur <strong>Entrée</strong>. Les rubriques <strong>Client</strong> et <strong>Server</strong> indiquent que Docker est prêt.</p>
+      <p>Sélectionnez et copiez tout le bloc ci-dessous, collez-le dans PowerShell, puis appuyez sur <strong>Entrée</strong>.</p>
+      <pre class="powershell"><code>docker run -d --platform linux/amd64 --name kiao `
+  -p 127.0.0.1:48302:80 `
+  -v kiao-documents:/data `
+  -v kiao-dev:/opt/kiao/dev `
+  -v kiao-postgres:/var/lib/postgresql/data `
+  ghcr.io/kiao-lp/kiao:latest</code></pre>
+      <p>Docker télécharge l’image et crée <strong>trois volumes nommés</strong> sur son disque Linux. <code>kiao-documents</code> conserve vos fichiers, <code>kiao-dev</code> vos outils et <code>kiao-postgres</code> vos tableaux. Quand Kiao parcourt de nombreux petits fichiers, il évite ainsi les allers-retours vers un dossier partagé de Windows. <a href="https://docs.docker.com/desktop/features/wsl/best-practices/">Stockage et performances sous WSL</a></p>
+      <h2 id="3-ouvrir-votre-espace-de-travail">3. Ouvrir votre espace de travail</h2>
+      <p>Quand PowerShell affiche un long identifiant, laissez quelques instants à Kiao pour démarrer et ouvrez-le dans le navigateur de ce PC. Si la page est encore inaccessible, actualisez-la. <a href="http://localhost:48302/dashboard/">Ouvrir Kiao</a></p>
+      <p>Pour copier une note dans Kiao, glissez un fichier texte depuis l’Explorateur dans la zone <strong>Upload files</strong>. Sélectionnez le fichier dans la liste de gauche, cochez <strong>Import</strong>, puis validez avec <strong>Import</strong> en bas de la fenêtre.</p>
+      <p>Dans la liste des tableaux, cliquez sur <strong>+ → New board</strong>, donnez un nom au tableau et validez avec <strong>Create</strong>. <a href="http://localhost:48302/dashboard/boards">Ouvrir la liste des tableaux</a></p>
+      <p><strong>Pour connecter un compte ChatGPT</strong> (facultatif), ouvrez <strong>Tools → Configuration</strong>. À la ligne <strong>Codex CLI</strong>, cliquez sur la flèche <strong>Install</strong> et attendez la mention <strong>installed</strong>. Dans <strong>Tools → Credential Store</strong>, dépliez <strong>Codex token</strong> (ou <strong>Codex · Worker host sign-in</strong>, selon la version). Cliquez sur l’icône de connexion, ouvrez le lien affiché et confirmez le code avec votre compte. <a href="https://github.com/kiao-lp/kiao/blob/main/docs/user-manual/quick-guide/configuration.md">Guide de configuration de Kiao</a></p>
+      <h2 id="reprendre-plus-tard">Reprendre plus tard</h2>
+      <p>Dans PowerShell, <code>docker stop kiao</code> arrête Kiao. Pour retrouver votre travail, ouvrez Docker Desktop, tapez <code>docker start kiao</code>, puis revenez à la même adresse. Les trois volumes conservent vos données.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell"><a href="https://github.com/kiao-lp/kiao">Projet Kiao sur GitHub</a></div>
+  </footer>
+</body>
+</html>
