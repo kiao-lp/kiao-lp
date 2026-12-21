@@ -146,14 +146,11 @@ p, figure {
 
 .hero {
   --focus: var(--gold);
-  display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  align-items: center;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
   padding: clamp(1.5rem, 5vw, 4rem);
   border-radius: 1.1rem;
   background: radial-gradient(ellipse at top right, var(--night-lift), var(--night) 75%);
   color: var(--cream);
+  text-align: center;
 }
 
 .hero h1 {
@@ -162,8 +159,8 @@ p, figure {
 }
 
 .hero p {
-  max-width: 35ch;
-  margin-block: 0.9rem 1.4rem;
+  max-width: 48ch;
+  margin: 0.9rem auto 1.4rem;
   color: #d6daed;
   font-size: 1.125rem;
 }
@@ -189,30 +186,10 @@ p, figure {
   text-decoration: underline;
 }
 
-.hero-figure a {
-  display: block;
-  padding: 0.5rem;
-  border: 1px solid #676d8a;
-  border-radius: 0.75rem;
-  background: #ffffff16;
-}
-
-.hero-figure a:hover {
-  border-color: var(--gold);
-}
-
-.hero-figure img {
-  border-radius: 0.35rem;
-}
-
 figcaption {
   margin-top: 0.6rem;
   color: var(--muted);
   font-size: 0.9375rem;
-}
-
-.hero-figure figcaption {
-  color: #d6daed;
 }
 
 .case-list, .platform-links {
@@ -222,7 +199,7 @@ figcaption {
 
 .case-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   margin: 1rem 0 0;
 }
@@ -386,11 +363,7 @@ pre {
 }
 
 @media (max-width: 50rem) {
-  .hero, .case-list {
+  .case-list {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .hero-figure {
-    max-width: 36rem;
   }
 }
