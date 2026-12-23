@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Découvrez comment des équipes travaillent avec l’IA dans Kiao pour débloquer un portail client et faire évoluer un formulaire hors ligne.">
+  <meta name="description" content="Découvrez comment une équipe débloque son portail client avec Kiao et comment adapter un plan d’action avec l’IA au fil des résultats.">
   <title>Découvrir Kiao</title>
   <link rel="icon" href="assets/kiao.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
@@ -26,26 +26,61 @@
       <p><strong>Analysez</strong> des problèmes complexes <strong>avec l’IA</strong>, puis demandez-lui un <strong>plan de résolution</strong> où humains et agents d’IA collaborent.</p>
     </header>
 
-    <ul class="case-list" id="cas" aria-label="Cas d’usage">
-      <li>
-        <a class="case-link featured" href="chef-de-projet.html" aria-labelledby="cas-portail lien-portail">
-          <span class="case-company">Lormel &amp; Veyrac</span>
-          <img src="captures/lv-portail-client.webp" width="1120" height="948" alt="Tableau Lormel &amp; Veyrac. Quatre demandes avancent en parallèle avant la décision de reprise.">
-          <h2 id="cas-portail">Diagnostiquer et débloquer des processus humains complexes</h2>
-          <p>Le portail affiche <strong>2 416 factures</strong> et la démo s’est bien passée. Pourtant, quinze jours plus tard, <strong>aucun de nos 24 clients pilotes</strong> n’a reçu son invitation. Qu’est-ce qui bloque&nbsp;?</p>
-          <span class="case-action" id="lien-portail">Débloquer le portail client <span aria-hidden="true">→</span></span>
-        </a>
-      </li>
-      <li>
-        <a class="case-link" href="architecte-logiciel.html" aria-labelledby="cas-formulaire lien-formulaire">
-          <span class="case-company">Sondécime</span>
-          <img src="captures/sondecime-formulaire-hors-ligne.webp" width="1120" height="982" alt="Tableau Sondécime. Deux analyses alimentent le contrat de synchronisation, puis viennent les tests et la décision de lancer le pilote.">
-          <h2 id="cas-formulaire">Résoudre des problèmes d’architecture logicielle</h2>
-          <p>Notre formulaire change alors que nos inspecteurs travaillent sous terre, <strong>sans réseau</strong>. À leur retour, devront-ils ressaisir jusqu’à <strong>trois semaines d’observations</strong>&nbsp;?</p>
-          <span class="case-action" id="lien-formulaire">Préserver les brouillons hors ligne <span aria-hidden="true">→</span></span>
-        </a>
-      </li>
-    </ul>
+    <section class="case-list" id="cas" aria-label="Cas d’usage">
+      <a class="case-link" href="chef-de-projet.html" aria-labelledby="cas-portail lien-portail">
+        <span class="case-label">Lormel &amp; Veyrac</span>
+        <img src="captures/lv-portail-client.webp" width="1120" height="954" alt="Tableau Lormel &amp; Veyrac. Quatre demandes avancent en parallèle avant la décision de reprise.">
+        <h2 id="cas-portail">Diagnostiquer et débloquer des processus humains complexes</h2>
+        <p>Le portail affiche <strong>2 416 factures</strong> et la démo s’est bien passée. Pourtant, quinze jours plus tard, <strong>aucun de nos 24 clients pilotes</strong> n’a reçu son invitation. Qu’est-ce qui bloque&nbsp;?</p>
+        <span class="case-action" id="lien-portail">Débloquer le portail client <span aria-hidden="true">→</span></span>
+      </a>
+
+      <section class="other-cases" aria-labelledby="autres-cas">
+        <span class="case-label">Autres cas d’usage</span>
+        <h2 id="autres-cas">Un plan que vous pouvez ajuster en cours de route</h2>
+        <p>Le tableau montre quelles tâches mener <strong>en parallèle</strong> et lesquelles dépendent d’une décision. En cas d’imprévu, vous <strong>réorganisez les tâches avec l’IA</strong>.</p>
+        <ul role="list">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 17H2V5h12v12H8m6-9h4l4 5v4h-1m-5 0h-2m0-4h8"/>
+              <circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/>
+            </svg>
+            <div>
+              <h3>Logistique</h3>
+              <p>Réorganiser les livraisons, selon les disponibilités des transporteurs, des entrepôts et des clients.</p>
+            </div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="9" cy="7.5" r="3.5"/>
+              <path d="M2 20v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1m0-16a3.5 3.5 0 0 1 0 7m2 2.5a6 6 0 0 1 4 5.5v1"/>
+            </svg>
+            <div>
+              <h3>Recrutement</h3>
+              <p>Échelonner l’intégration de trente recrues selon leurs acquis, les formations et la disponibilité des tuteurs.</p>
+            </div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 11l9-8 9 8M5 9.5V16m14-6.5V16m-9-1v-4h4v4M2 19q2.5-2 5 0t5 0 5 0 5 0"/>
+            </svg>
+            <div>
+              <h3>Bâtiment</h3>
+              <p>Après l’inondation, coordonner les expertises, les travaux et le retour des familles, immeuble par immeuble.</p>
+            </div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 3h8m-6 0v6L4 19a1.5 1.5 0 0 0 1.3 2.2h13.4A1.5 1.5 0 0 0 20 19L14 9V3m-7 11q2.5-2 5 0t5 0"/>
+            </svg>
+            <div>
+              <h3>Recherche</h3>
+              <p>Proposer un plan d’exploration, orienté par des hypothèses et contrôlé par les résultats.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </section>
 
     <section class="install-panel" id="installation" aria-labelledby="titre-installation">
       <h2 id="titre-installation">Essayer Kiao sur votre ordinateur</h2>
