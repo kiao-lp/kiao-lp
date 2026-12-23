@@ -27,10 +27,10 @@
         <h1>Migrer un formulaire sans perdre les brouillons hors ligne</h1>
       </header>
       <p>Au fond d’une galerie, un inspecteur signale une fuite mineure sur son terminal, hors réseau. À son retour, le formulaire a changé. Il faut désormais préciser si la zone était accessible. <strong>Devra-t-il ressaisir tout son rapport&nbsp;?</strong></p>
-      <p>Chez Sondécime, les 48 terminaux Android peuvent envoyer un brouillon <strong>jusqu’à 21 jours après sa saisie</strong>. L’ancien formulaire F1 décrit l’observation dans un seul champ. F2 en exige deux, la gravité de l’anomalie et l’accès à la zone.</p>
-      <p>Le code <code>FUITE_MINEURE</code> justifie la gravité «&nbsp;mineure&nbsp;». Seul l’inspecteur peut préciser si la zone était accessible ce jour-là. Le contrat proposé conserve la valeur d’origine, préremplit la gravité et demande à l’inspecteur de <strong>confirmer uniquement l’accès</strong>.</p>
+      <p>Chez Sondécime, les 48 terminaux Android peuvent envoyer un brouillon <strong>jusqu’à 21 jours après sa saisie</strong>. Or l’ancien formulaire F1 décrit l’observation dans un seul champ, alors que F2 en exige deux, la <strong>gravité de l’anomalie</strong> et l’<strong>accès à la zone</strong>.</p>
+      <p>Le code <code>FUITE_MINEURE</code> justifie la gravité «&nbsp;mineure&nbsp;», mais seul l’inspecteur peut préciser si la zone était accessible ce jour-là. Le contrat proposé conserve donc la valeur d’origine, préremplit la gravité et demande à l’inspecteur de <strong>confirmer uniquement l’accès</strong>.</p>
       <h2 id="du-brouillon-au-contrat-de-synchronisation">Du brouillon au contrat de synchronisation</h2>
-      <p>Dans Kiao, l’architecte réunit schémas, notices et traces d’envoi dans un dossier de travail. Elle peut demander à l’IA de préparer un plan, puis en examiner les tâches et les modifier sur le tableau. Ici, un agent étudie les renvois après la perte d’un accusé de réception. Un autre vérifie ce que chaque code F1 permet d’affirmer. Leurs deux analyses alimentent le même contrat versionné.</p>
+      <p>Dans Kiao, l’architecte réunit schémas, notices et traces d’envoi dans un dossier de travail. Elle demande à l’IA de <strong>préparer un plan</strong>, puis en examine les tâches et les ajuste sur le tableau. Ici, un agent étudie les renvois après la perte d’un accusé de réception, tandis qu’un autre vérifie ce que chaque code F1 permet d’affirmer. Leurs <strong>deux analyses</strong> alimentent le même <strong>contrat versionné</strong>.</p>
       <figure class="workflow-figure">
         <a href="captures/sondecime-formulaire-hors-ligne.png">
           <img src="captures/sondecime-formulaire-hors-ligne.png" width="2606" height="2286" alt="Tableau Sondécime dans son ensemble. Deux analyses convergent vers le contrat F1/F2. Après sa validation viennent le rejeu, les corrections éventuelles et la décision de lancer ou d’ajourner le pilote." loading="lazy">
@@ -61,7 +61,7 @@
           </tr>
         </tbody>
       </table>
-      <p>Une fois le candidat prêt, une tâche du tableau lance le script de rejeu de l’équipe. Un échec renvoie le candidat en correction. La responsable qualité et la référente terrain examinent le rapport et le contrat pour <strong>autoriser ou ajourner le pilote sur quatre terminaux</strong>, dont deux en F1.</p>
+      <p>Une fois la version candidate prête, une tâche du tableau lance le script de rejeu de l’équipe. Si un test échoue, l’équipe corrige la version, puis rejoue les tests. La responsable qualité et la référente terrain examinent ensuite le rapport et le contrat pour <strong>autoriser ou ajourner le pilote sur quatre terminaux</strong>, dont deux en F1.</p>
       <section class="install-panel" aria-labelledby="titre-installation">
         <h2 id="titre-installation">Essayer Kiao sur votre ordinateur</h2>
         <ul class="platform-links">
