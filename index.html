@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Découvrez Kiao à travers deux cas professionnels et installez-le sur Windows, macOS ou Linux.">
+  <meta name="description" content="Découvrez comment des équipes travaillent avec l’IA dans Kiao pour débloquer un portail client et faire évoluer un formulaire hors ligne.">
   <title>Découvrir Kiao</title>
   <link rel="icon" href="assets/kiao.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
@@ -21,31 +21,31 @@
   </header>
 
   <main class="shell home" id="contenu" tabindex="-1">
-    <section class="hero" aria-labelledby="titre">
-      <h1 id="titre">Découvrir Kiao</h1>
+    <header class="hero">
+      <h1>Découvrir Kiao</h1>
       <p>Concevez des workflows où humains et agents d’IA collaborent pour résoudre des problèmes complexes.</p>
-      <a class="button" href="#cas">Voir les cas d’usage <span aria-hidden="true">↓</span></a>
-    </section>
+    </header>
 
-    <section id="cas" aria-labelledby="titre-cas">
-      <h2 id="titre-cas">Cas d’usage</h2>
-      <ul class="case-list">
-        <li>
-          <a class="case-link" href="architecte-logiciel.html">
-            <h3>Architecte logiciel</h3>
-            <p>Décider comment migrer les brouillons de 48 terminaux qui travaillent hors ligne.</p>
-            <span class="case-arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-        <li>
-          <a class="case-link" href="chef-de-projet.html">
-            <h3>Chef de projet</h3>
-            <p>Comprendre pourquoi un levage est bloqué et obtenir une décision avant vendredi midi.</p>
-            <span class="case-arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-      </ul>
-    </section>
+    <ul class="case-list" id="cas" aria-label="Cas d’usage">
+      <li>
+        <a class="case-link featured" href="chef-de-projet.html" aria-labelledby="cas-portail lien-portail">
+          <span class="case-company">Lormel &amp; Veyrac</span>
+          <img src="captures/lv-portail-client.webp" width="1120" height="948" alt="Tableau Lormel &amp; Veyrac. Quatre demandes avancent en parallèle avant la décision de reprise.">
+          <h2 id="cas-portail">Diagnostiquer et débloquer des processus humains complexes</h2>
+          <p>Le portail affiche 2 416 factures. La démo s’est bien passée. Quinze jours plus tard, aucun de nos 24 clients pilotes n’a reçu son invitation. Qu’est-ce qui bloque&nbsp;?</p>
+          <span class="case-action" id="lien-portail">Débloquer le portail client <span aria-hidden="true">→</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="case-link" href="architecte-logiciel.html" aria-labelledby="cas-formulaire lien-formulaire">
+          <span class="case-company">Sondécime</span>
+          <img src="captures/sondecime-formulaire-hors-ligne.webp" width="1120" height="982" alt="Tableau Sondécime. Deux analyses alimentent le contrat de synchronisation, puis viennent les tests et la décision de lancer le pilote.">
+          <h2 id="cas-formulaire">Résoudre des problèmes d’architecture logicielle</h2>
+          <p>Notre formulaire change alors que nos inspecteurs travaillent sous terre, sans réseau. À leur retour, devront-ils ressaisir jusqu’à trois semaines d’observations&nbsp;?</p>
+          <span class="case-action" id="lien-formulaire">Préserver les brouillons hors ligne <span aria-hidden="true">→</span></span>
+        </a>
+      </li>
+    </ul>
 
     <section class="install-panel" id="installation" aria-labelledby="titre-installation">
       <h2 id="titre-installation">Essayer Kiao sur votre ordinateur</h2>

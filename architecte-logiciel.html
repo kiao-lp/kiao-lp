@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Décider comment migrer les brouillons de 48 terminaux qui travaillent hors ligne.">
+  <meta name="description" content="Comment faire évoluer un formulaire sans perdre trois semaines de saisies hors ligne ? Chez Sondécime, l’équipe prépare et teste la migration avec Kiao.">
   <title>Migrer un formulaire sans perdre les brouillons hors ligne · Kiao</title>
   <link rel="icon" href="assets/kiao.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
@@ -23,11 +23,12 @@
   <main class="reader" id="contenu" tabindex="-1">
     <article>
       <header class="reader-header">
-        <p>Architecture logicielle · Cas fictif Sondécime</p>
+        <p>Sondécime · Cas fictif</p>
         <h1>Migrer un formulaire sans perdre les brouillons hors ligne</h1>
       </header>
-      <p>Chez Sondécime, 48 terminaux Android servent à inspecter des galeries. Un brouillon peut arriver sur l’API <strong>21 jours après sa saisie</strong>, parfois après une mise à jour du terminal. L’ancien formulaire F1 décrit l’observation dans un seul champ. F2 en exige deux, la gravité de l’anomalie et l’accès à la zone.</p>
-      <p>Que faire de <code>FUITE_MINEURE</code> ? Le code justifie la gravité « mineure ». Seul l’inspecteur peut préciser si la zone était accessible ce jour-là. Le contrat proposé conserve la valeur d’origine, préremplit la gravité et ouvre une <strong>revue terrain</strong> pour l’accès.</p>
+      <p>Au fond d’une galerie, un inspecteur signale une fuite mineure sur son terminal, hors réseau. À son retour, le formulaire a changé. Il faut désormais préciser si la zone était accessible. <strong>Devra-t-il ressaisir tout son rapport&nbsp;?</strong></p>
+      <p>Chez Sondécime, les 48 terminaux Android peuvent envoyer un brouillon <strong>jusqu’à 21 jours après sa saisie</strong>. L’ancien formulaire F1 décrit l’observation dans un seul champ. F2 en exige deux, la gravité de l’anomalie et l’accès à la zone.</p>
+      <p>Le code <code>FUITE_MINEURE</code> justifie la gravité «&nbsp;mineure&nbsp;». Seul l’inspecteur peut préciser si la zone était accessible ce jour-là. Le contrat proposé conserve la valeur d’origine, préremplit la gravité et demande à l’inspecteur de <strong>confirmer uniquement l’accès</strong>.</p>
       <h2 id="du-brouillon-au-contrat-de-synchronisation">Du brouillon au contrat de synchronisation</h2>
       <p>Dans Kiao, l’architecte réunit schémas, notices et traces d’envoi dans un dossier de travail. Elle peut demander à l’IA de préparer un plan, puis en examiner les tâches et les modifier sur le tableau. Ici, un agent étudie les renvois après la perte d’un accusé de réception. Un autre vérifie ce que chaque code F1 permet d’affirmer. Leurs deux analyses alimentent le même contrat versionné.</p>
       <figure class="workflow-figure">

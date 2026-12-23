@@ -6,7 +6,9 @@ document:
 
 # Découvrir Kiao
 
-Ce site reprend les présentations et les guides d’installation de `pub/docs/promo` dans le monorepo `kiao-pub`. L’accueil est dans [index.html](index.html), les guides dans [installation](installation/) et la feuille de style dans [styles.css](styles.css).
+Le [sommaire](index.html) présente d’abord [le portail client de Lormel & Veyrac](chef-de-projet.html), puis [le formulaire hors ligne de Sondécime](architecte-logiciel.html). Chaque cas s’ouvre sur le problème vécu par l’équipe et donne accès aux [guides d’installation](installation/). Les pages partagent [styles.css](styles.css).
+
+Dans [captures](captures/), chaque tableau a deux formats de même nom. Le **WebP** de 1 120 px de large sert de vignette au sommaire. Le **PNG** haute définition s’ouvre depuis la page du cas. En cas de remplacement, reporter les dimensions de chaque fichier dans sa balise `<img>`.
 
 Pour prévisualiser le site, lancez `python3 -m http.server 8000` à la racine du dépôt, puis ouvrez `http://localhost:8000/`.
 

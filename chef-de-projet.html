@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Comprendre pourquoi un levage est bloqué et obtenir une décision avant vendredi midi.">
-  <title>Obtenir une décision de chantier avant vendredi midi · Kiao</title>
+  <meta name="description" content="Chez Lormel &amp; Veyrac, le portail affiche 2 416 factures, mais aucun client n’a reçu son invitation. Avec Kiao, Léa identifie quatre blocages et les personnes qui peuvent les lever.">
+  <title>L&amp;V - Débloquer le portail client · Kiao</title>
   <link rel="icon" href="assets/kiao.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -23,40 +23,39 @@
   <main class="reader" id="contenu" tabindex="-1">
     <article>
       <header class="reader-header">
-        <p>Pilotage de projet · Cas fictif Aurénac</p>
-        <h1>Obtenir une décision de chantier avant vendredi midi</h1>
+        <p>Lormel &amp; Veyrac · Cas fictif</p>
+        <h1>Débloquer le portail client</h1>
       </header>
-      <p>Le planning affiche une grue « réservée » pour mardi. Pourtant, le ticket <strong>LEV-47</strong> attend son autorisation depuis neuf jours. Vendredi à midi, le prestataire réaffectera la grue faute de confirmation. Nora, cheffe de projet, doit savoir qui appeler et ce qu’il faut obtenir pour maintenir le raccordement de mercredi.</p>
-      <h2 id="qui-attend-quoi-">Qui attend quoi ?</h2>
-      <p>Nora confie à l’IA les douze tickets du module M17, y compris les tickets clos, avec les courriels et les pièces du chantier. Dans Kiao, elle peut remonter de chaque constat à la pièce qui l’explique. Deux actions peuvent commencer dès jeudi.</p>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Ce que révèle le dossier</th>
-            <th scope="col">Ce que Nora peut engager</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Le créneau.</strong> Le planning a recopié une date cible. Le prestataire attend le visa de circulation et la logistique attend une référence de réservation.</td>
-            <td>Réunir les deux interlocuteurs pour obtenir une option référencée, puis un visa conditionnel sur ce créneau.</td>
-          </tr>
-          <tr>
-            <td><strong>Le module.</strong> Le bon de réception porte l’indice C. La note de levage s’appuie encore sur la fiche de l’indice B.</td>
-            <td>Demander à l’atelier la fiche signée du module reçu. L’ingénieure levage pourra alors viser la note révisée.</td>
-          </tr>
-        </tbody>
-      </table>
-      <h2 id="donner-à-la-responsable-des-travaux-de-quoi-trancher">Donner à la responsable des travaux de quoi trancher</h2>
-      <p>Le tableau attend les deux retours et vérifie que le créneau et la note couvrent la même configuration de grue. Nora sait alors sur quoi demander la <strong>réservation ferme</strong> et le <strong>visa définitif</strong>.</p>
+      <p>Le 4 mars, au cabinet comptable de Poissy, Léa Morand voit Nora ouvrir dix factures sur le nouveau portail de Lormel &amp; Veyrac. Yann a clos la tâche «&nbsp;Transférer les factures&nbsp;» dans Jira, l’outil de suivi du projet. Avant d’inviter les 24 entreprises pilotes, il reste à faire un essai chez une cliente.</p>
+      <p>Le 19 mars, <strong>personne n’a encore fixé le rendez-vous</strong>. Léa, qui pilote l’intégration du cabinet, a pourtant envoyé deux collègues en renfort. L’abonnement à l’ancien portail doit prendre fin le 31 mai. Qu’est-ce qui retient l’équipe&nbsp;?</p>
+
+      <h2>Ce que la démo a masqué</h2>
+      <p>Dans Kiao, un agent d’IA rapproche le journal du transfert de la procédure du prestataire. Yann a transféré <strong>2 416 liens</strong>. Tous pointent vers des PDF restés sur l’ancien portail. Nora y était encore connectée pendant la démonstration. Elle se déconnecte et refait le test. <strong>Aucune des dix factures ne s’ouvre.</strong></p>
+
+      <h2>Quatre questions à traiter en parallèle</h2>
+      <p>En recoupant les échanges de l’équipe, les consignes d’accès et l’historique des contrôles, l’agent repère trois autres blocages. À la demande de Léa, Kiao propose un plan sur un tableau. Chaque branche indique <strong>à qui s’adresser et quelle réponse attendre</strong>.</p>
       <figure class="workflow-figure">
-        <a href="captures/aurenac-levage-m17.png">
-          <img src="captures/aurenac-levage-m17.png" width="2370" height="2040" alt="Tableau Aurénac dans son ensemble. Après le diagnostic de LEV-47, le créneau et la note de levage avancent en parallèle. Leurs résultats convergent avant la confirmation, la signature ou le report." loading="lazy">
-          <span>Agrandir le tableau Aurénac</span>
+        <a href="captures/lv-portail-client.png">
+          <img src="captures/lv-portail-client.png" width="2964" height="2512" alt="Tableau Lormel &amp; Veyrac. Les branches de l’appel, des droits, des contrôles et des PDF convergent vers la synthèse de l’IA et la décision de Léa." loading="lazy">
+          <span>Agrandir le tableau Lormel &amp; Veyrac</span>
         </a>
-        <figcaption>Les deux branches se rejoignent au losange « Attendre les deux retours ». Plus bas, Élise, responsable des travaux, signe ou ajourne l’autorisation.</figcaption>
+        <figcaption>Du losange «&nbsp;Quatre demandes&nbsp;», suivez les branches A à D vers la droite. Une fois les réponses réunies, la suite se lit en haut, de droite à gauche.</figcaption>
       </figure>
-      <p>En cas d’accord, Nora clôt LEV-47 et confirme le planning. En cas de report, elle consigne le motif, désigne la personne qui doit reprendre le dossier et recale le raccordement et les essais.</p>
+      <h3>A · Qui appelle la gérante&nbsp;?</h3>
+      <p>Dans Jira, Yann a demandé à Nora d’appeler la gérante de deux garages. Dans Teams, Nora a fait la même demande à Yann. Chacun attend que la cliente rappelle. <strong>Personne ne l’a appelée.</strong> Léa peut confier l’appel à l’un des deux, convenir d’une échéance et demander à l’autre de confirmer le relais.</p>
+
+      <h3>B · Quels droits pour chaque garage&nbsp;?</h3>
+      <p>Chaque matin, Nora rétablit l’accès au second garage. Chaque nuit, le programme le supprime. La fiche d’accueil prévoit un compte pour les deux garages, mais le programme n’autorise qu’une entreprise par adresse. Sophie, directrice du cabinet, doit préciser les droits de la gérante pour chaque garage. Hugo, responsable informatique, pourra alors décider quelle règle appliquer.</p>
+
+      <h3>C · Quand Émilie peut-elle signer&nbsp;?</h3>
+      <p>Dix factures par entreprise ou une par mois&nbsp;? Émilie hésite. Chaque fois qu’elle change de méthode, elle décoche les dossiers déjà vérifiés et reporte sa signature. Léa et Sophie doivent désigner la personne qui fixera la règle. Émilie pourra alors indiquer les vérifications qui restent valables et celles à refaire.</p>
+
+      <h3>D · Qu’est-ce qui retient les PDF&nbsp;?</h3>
+      <p>Le prestataire attend <strong>deux décisions sur le même lot</strong>. Marc, directeur financier, doit commander les fichiers et Sophie doit autoriser leur envoi au groupe. Dès que le prestataire confirme une date de livraison, Yann peut planifier le transfert.</p>
+
+      <h2>Quand peut-on reprendre&nbsp;?</h2>
+      <p>L’agent rassemble les réponses et signale les accords manquants. Léa vérifie la synthèse. Si une réponse manque, elle prévoit <strong>une seule relance ciblée</strong> avant de confier l’arbitrage à un responsable avec une échéance. Si un droit d’accès est en cause ou si la date du 31 mai est menacée, elle alerte les responsables sans attendre.</p>
+      <p>Une fois les quatre points réglés, Léa peut rendre la main à l’équipe. Avant l’essai chez la cliente, il faudra encore ouvrir les PDF sans connexion à l’ancien portail, vérifier les droits après une nuit et obtenir la signature d’Émilie. Sophie attend cet essai avant d’envoyer les invitations.</p>
       <section class="install-panel" aria-labelledby="titre-installation">
         <h2 id="titre-installation">Essayer Kiao sur votre ordinateur</h2>
         <ul class="platform-links">
