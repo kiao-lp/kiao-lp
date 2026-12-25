@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Nicolas Enzweiler raconte comment il développe Kiao avec des agents d’IA, à travers trois décisions d’architecture et les tests qui les vérifient.">
+  <title>Concevoir Kiao · Nicolas Enzweiler</title>
+  <link rel="icon" href="assets/kiao.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="conception.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="shell site-header-inner">
+      <a class="brand" href="index.html"><img src="assets/kiao.png" width="36" height="36" alt="">Kiao</a>
+      <nav aria-label="Navigation principale">
+        <a href="index.html#cas">Cas d’usage</a>
+        <a href="index.html#installation">Installer Kiao</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell" id="contenu" tabindex="-1">
+    <article>
+      <header class="intro">
+        <div>
+          <p class="case-label">Nicolas Enzweiler</p>
+          <h1>Concevoir Kiao</h1>
+          <p class="lead">J’utilise Kiao pour développer Kiao. Sur un même tableau, j’organise mon travail et celui des agents d’IA qui m’aident à écrire et à tester le code.</p>
+          <p>Je renomme une tâche au moment où l’agent rend sa réponse. Si chacun enregistre sa version du tableau, le dernier risque d’effacer le travail de l’autre. <strong>Comment conserver les deux modifications&nbsp;?</strong></p>
+        </div>
+
+        <figure class="merge">
+          <figcaption class="case-label">Une tâche, deux modifications</figcaption>
+          <div class="original">Relire le guide <span>En cours</span></div>
+          <div class="changes">
+            <p><strong>Je précise le titre</strong>Relire le guide Linux</p>
+            <p><strong>L’agent répond</strong>3 corrections proposées</p>
+          </div>
+          <div class="result">
+            <div><strong>Relire le guide Linux</strong><span>Terminée</span></div>
+            <p>3 corrections proposées</p>
+          </div>
+        </figure>
+      </header>
+
+      <div class="story">
+        <section class="chapter">
+          <h2>Mon rôle dans le projet</h2>
+          <div>
+            <p>En 2025, je développais des outils pour préparer des exercices de langue. En avril 2026, j’ai intégré Claude Code à mon éditeur de documents. En août, j’ai relié les tâches d’un tableau pour qu’un agent puisse les enchaîner.</p>
+            <p><strong>Je définis les usages et les critères d’acceptation.</strong> Je demande aux agents d’explorer le code et de comparer plusieurs solutions. Je choisis celle qui convient à l’architecture de Kiao et je leur confie l’écriture du code et des tests correspondants.</p>
+            <p>Pour le premier enchaînement de tâches, mon critère était simple. Je devais pouvoir quitter le tableau, y revenir et voir quelle tâche l’agent était en train de traiter.</p>
+          </div>
+        </section>
+
+        <section class="decisions">
+          <h2>Trois décisions d’architecture</h2>
+          <section class="chapter">
+            <time datetime="2026-08-27">27 août 2026</time>
+            <div>
+              <h3>Fermer l’onglet sans interrompre le travail</h3>
+              <p>Quand je fermais l’onglet, l’agent terminait sa tâche, mais la suivante ne démarrait jamais. C’était le navigateur qui devait la lancer.</p>
+              <p><strong>J’ai confié l’enchaînement des tâches au serveur.</strong> Il enregistre chaque résultat, lance la suite ou attend une réponse humaine selon le plan. Ce choix a créé un nouveau problème. Le serveur pouvait désormais écrire dans le tableau pendant que je le modifiais.</p>
+              <p class="sources">
+                <a href="https://github.com/kiao-lp/kiao/blob/main/docs/architecture/decisions/00001-worker-plays-board.md">Décision sur l’exécution</a>
+                <a href="https://github.com/kiao-lp/kiao/blob/main/operation/worker/internal/hybridflow-runner/http/claude_ws_fanout_test.go#L286-L337">Tests de déconnexion et de reconnexion</a>
+              </p>
+            </div>
+          </section>
+
+          <section class="chapter">
+            <time datetime="2026-08-31">31 août 2026</time>
+            <div>
+              <h3>Modifier une tâche pendant son exécution</h3>
+              <p>Dans l’exemple du guide Linux, un simple changement de titre pouvait faire disparaître les trois corrections de l’agent. Verrouiller le tableau aurait évité cette perte, mais m’aurait empêché de préparer la suite pendant des heures.</p>
+              <p>J’ai préféré garder le tableau modifiable. Kiao compare ma version et celle du serveur à leur dernière version commune, <strong>champ par champ</strong>. Il conserve le nouveau titre et les trois corrections. Si l’agent et moi réécrivons le même texte, la version à l’écran a priorité.</p>
+              <p class="sources">
+                <a href="https://github.com/kiao-lp/kiao/blob/main/docs/architecture/decisions/00004-board-merge-on-run.md">Décision sur la fusion</a>
+                <a href="https://github.com/kiao-lp/kiao/blob/main/exchange/dashboard/src/plugins/hybridflow/boardMerge.test.ts#L57-L81">Tests de modifications simultanées</a>
+              </p>
+            </div>
+          </section>
+
+          <section class="chapter">
+            <time datetime="2026-09-03">3 septembre 2026</time>
+            <div>
+              <h3>Ajouter Codex sans réécrire les tableaux</h3>
+              <p>Avant d’intégrer Codex, j’ai demandé à un agent d’analyser ce qui dépendait de Claude Code. Un fichier de 2 450 lignes gérait les connexions au navigateur, le suivi des conversations et les échanges avec Claude. Seule la dernière partie était propre à cet outil.</p>
+              <p>J’ai retenu <strong>une interface commune et un adaptateur par outil</strong>. Chaque adaptateur traduit les ordres de Kiao dans le protocole de l’outil. Il faut maintenir ces traductions, mais on peut tester le reste du système avec un simulateur.</p>
+              <p>Par exemple, le test ci-dessous simule un arrêt lent. Il vérifie que Kiao attend la fin effective de la première exécution avant d’en accepter une autre dans la même conversation.</p>
+              <p class="sources">
+                <a href="https://github.com/kiao-lp/kiao/blob/main/docs/architecture/decisions/00006-harness-driver-port.md">Décision sur les adaptateurs</a>
+                <a href="https://github.com/kiao-lp/kiao/blob/main/operation/worker/internal/hybridflow-runner/http/turn_lifecycle_test.go#L113-L180">Test d’arrêt et de reprise</a>
+              </p>
+            </div>
+          </section>
+        </section>
+
+        <section class="chapter takeaway">
+          <h2>Ce que j’ai appris à l’usage</h2>
+          <div>
+            <p>En octobre 2026, j’ai comparé deux façons de mener une recherche documentaire. J’ai laissé l’outil d’IA organiser son travail, puis je lui ai demandé de construire un plan dans Kiao. Dans le second cas, ses recherches m’ont paru plus ciblées. J’ai aussi vu qu’il ajoutait des étapes qui allongeaient le travail.</p>
+            <p>Avec le plan sous les yeux, je peux <strong>retirer une étape ou demander à valider un résultat</strong> avant d’aller plus loin. Le <a href="chef-de-projet.html">cas fictif du portail client</a> illustre ce partage des rôles. L’agent rassemble les réponses de l’équipe et Léa décide quand reprendre le projet.</p>
+          </div>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">L’automate «&nbsp;KIAO Nightly&nbsp;» publie un instantané du <a href="https://github.com/kiao-lp/kiao">code de Kiao sur GitHub</a>. Chaque décision d’architecture porte sa propre date.</div>
+  </footer>
+</body>
+</html>

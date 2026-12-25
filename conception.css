@@ -1,0 +1,184 @@
+.intro {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.intro h1 {
+  margin-block: 0.65rem 1.25rem;
+}
+
+.intro .lead {
+  margin-bottom: 1rem;
+  font-size: clamp(1.2rem, 1.7vw, 1.375rem);
+  line-height: 1.5;
+}
+
+.lead + p, .chapter p {
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+strong {
+  color: var(--ink);
+}
+
+/* Les deux branches relient la tâche de départ à la carte mise à jour. */
+.merge {
+  --link: var(--gold);
+  --wire: #939dc4;
+  --radius: 0.65rem;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  border-radius: 1rem;
+  color: var(--cream);
+  background: radial-gradient(ellipse at top right, var(--night-lift), var(--night) 82%);
+  font-size: 1rem;
+}
+
+.merge figcaption {
+  margin: 0 0 1.2rem;
+  font-size: 0.8rem;
+}
+
+.original, .result div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem 0.8rem;
+  font-weight: 650;
+}
+
+.original, .result {
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius);
+}
+
+.original {
+  border: 1px solid #657098;
+}
+
+.original span, .result span {
+  font-size: 0.875rem;
+}
+
+.original span {
+  color: #c6ceed;
+}
+
+.changes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: center;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.changes p {
+  display: grid;
+  grid-template-rows: 1.6rem auto 1fr 1.6rem;
+  padding-inline: 0.4rem;
+}
+
+.changes p::before, .changes p::after {
+  content: "";
+  justify-self: center;
+  border-left: 1px solid var(--wire);
+  margin-block: 0 0.4rem;
+}
+
+.changes p::after {
+  margin-block: 0.4rem 0;
+}
+
+.changes strong {
+  margin-bottom: 0.2rem;
+  color: var(--gold);
+  font-size: 0.875rem;
+}
+
+.result {
+  color: var(--muted);
+  background: var(--surface);
+}
+
+.result span {
+  color: #156442;
+}
+
+.result span::before {
+  content: "✓ ";
+}
+
+.story {
+  --space: clamp(1.65rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--border);
+  padding-bottom: 1rem;
+}
+
+.chapter {
+  display: grid;
+  grid-template-columns: 1fr 2.5fr;
+  gap: 0.6rem 2rem;
+  padding-block: var(--space);
+  border-bottom: 1px solid var(--border);
+}
+
+.chapter > div {
+  max-width: 46rem;
+}
+
+.chapter p + p, .chapter h3 + p {
+  margin-top: 0.8rem;
+}
+
+.decisions > h2 {
+  margin-top: var(--space);
+}
+
+.chapter h3 {
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+}
+
+.chapter time {
+  color: var(--link);
+  font-weight: 650;
+}
+
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.takeaway {
+  border: none;
+}
+
+@media (max-width: 58rem) {
+  .intro, .chapter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  main.shell {
+    max-width: 46rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .merge {
+    font-size: 0.9375rem;
+  }
+
+  .merge figcaption {
+    font-size: 0.72rem;
+  }
+
+  .original, .result {
+    padding: 0.65rem 0.8rem;
+  }
+}
